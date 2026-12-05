@@ -5,68 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iwa Data Hub - Buy Data & Airtime</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
 </head>
-<body class="bg-slate-50 font-sans">
-<div class="max-w-md mx-auto min-h-screen bg-white shadow-lg">
-  <div class="bg-blue-700 text-white p-6 rounded-b-3xl">
-    <h1 class="text-3xl font-bold">Iwa Data Hub</h1>
-    <p class="opacity-90 mt-1">Fast • Cheap • Reliable Data & Airtime</p>
-    <div class="flex gap-2 mt-4 text-sm">
-      <span class="bg-white/20 px-3 py-1 rounded-full">MTN</span>
-      <span class="bg-white/20 px-3 py-1 rounded-full">Glo</span>
-      <span class="bg-white/20 px-3 py-1 rounded-full">Airtel</span>
-      <span class="bg-white/20 px-3 py-1 rounded-full">9mobile</span>
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-md mx-auto bg-white min-h-screen shadow-lg">
+  <!-- Header -->
+  <div class="bg-blue-600 text-white p-5 text-center rounded-b-3xl">
+    <h1 class="text-2xl font-bold">Iwa Data Hub</h1>
+    <p class="text-sm opacity-90">Fast • Cheap • Reliable Data & Airtime</p>
+    <p class="text-xs mt-1 bg-blue-700 inline-block px-3 py-1 rounded-full">📞 09127678374</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex p-4 gap-2">
+    <button id="btn-data" onclick="showTab('data')" class="flex-1 py-2 rounded-full bg-blue-600 text-white font-bold">Buy Data</button>
+    <button id="btn-airtime" onclick="showTab('airtime')" class="flex-1 py-2 rounded-full bg-gray-200 font-bold">Airtime</button>
+  </div>
+
+  <!-- DATA TAB -->
+  <div id="tab-data" class="p-4">
+    <label class="font-bold text-sm">Select Network</label>
+    <select id="network" onchange="updatePlans()" class="w-full border p-3 rounded-xl mt-1 mb-4">
+      <option value="MTN">MTN</option>
+      <option value="Airtel">Airtel</option>
+      <option value="Glo">Glo</option>
+      <option value="9mobile">9mobile</option>
+    </select>
+
+    <label class="font-bold text-sm">Select Plan</label>
+    <select id="plan" onchange="updateAmount()" class="w-full border p-3 rounded-xl mt-1 mb-4"></select>
+
+    <label class="font-bold text-sm">Phone Number</label>
+    <input id="phone" type="tel" placeholder="e.g 09127678374" class="w-full border p-3 rounded-xl mt-1 mb-4">
+
+    <div class="bg-blue-50 p-4 rounded-xl flex justify-between items-center mb-4">
+      <span class="font-bold">Total Amount</span>
+      <span id="amount" class="text-2xl font-bold text-blue-600">₦0</span>
     </div>
+
+    <button id="buyBtn" class="w-full bg-green-500 text-white py-4 rounded-xl font-bold text-lg">Pay Now with Paystack 💳</button>
+    <p class="text-center text-xs text-gray-500 mt-2">Secure payment via Paystack • Card / Transfer / USSD</p>
   </div>
-  <div class="flex gap-2 p-4">
-    <button onclick="showTab('data')" id="btn-data" class="flex-1 py-3 rounded-xl font-bold bg-blue-700 text-white">Buy Data</button>
-    <button onclick="showTab('airtime')" id="btn-airtime" class="flex-1 py-3 rounded-xl font-bold bg-slate-100">Airtime</button>
-  </div>
-  <div id="tab-data" class="bg-white p-4">
-    <h2 class="text-xl font-bold mb-3">Buy Data</h2>
-    <label class="text-sm font-bold">Select Network</label>
-    <select id="dataNetwork" class="w-full border rounded-xl p-3 mt-1 mb-3"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select>
-    <label class="text-sm font-bold">Select Plan</label>
-    <select id="dataPlan" class="w-full border rounded-xl p-3 mt-1 mb-3"><option>500MB - ₦150 - 30 Days</option><option>1GB - ₦280 - 30 Days</option><option>2GB - ₦550 - 30 Days</option><option>5GB - ₦1,350 - 30 Days</option><option>10GB - ₦2,650 - 30 Days</option></select>
-    <label class="text-sm font-bold">Phone Number</label>
-    <input id="dataPhone" type="tel" placeholder="e.g. 0803..." class="w-full border rounded-xl p-3 mt-1 mb-4">
-    <button onclick="buyData()" class="w-full bg-blue-700 text-white py-4 rounded-xl font-bold">Buy Now via WhatsApp</button>
-  </div>
+
+  <!-- AIRTIME TAB -->
   <div id="tab-airtime" class="bg-white p-4 hidden">
-    <h2 class="text-xl font-bold mb-3">Buy Airtime</h2>
-    <label class="text-sm font-bold">Select Network</label>
-    <select id="airNetwork" class="w-full border rounded-xl p-3 mt-1 mb-3"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select>
-    <label class="text-sm font-bold">Amount (₦)</label>
-    <input id="airAmount" type="number" placeholder="e.g. 500" class="w-full border rounded-xl p-3 mt-1 mb-3">
-    <label class="text-sm font-bold">Phone Number</label>
-    <input id="airPhone" type="tel" placeholder="e.g. 0803..." class="w-full border rounded-xl p-3 mt-1 mb-4">
-    <button onclick="buyAirtime()" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold">Buy Airtime via WhatsApp</button>
+    <label class="font-bold text-sm">Select Network</label>
+    <select id="airtime-network" class="w-full border p-3 rounded-xl mt-1 mb-4">
+      <option value="MTN">MTN</option>
+      <option value="Airtel">Airtel</option>
+      <option value="Glo">Glo</option>
+      <option value="9mobile">9mobile</option>
+    </select>
+
+    <label class="font-bold text-sm">Airtime Amount (₦)</label>
+    <input id="airtime-amount" type="number" placeholder="e.g 500" class="w-full border p-3 rounded-xl mt-1 mb-4">
+
+    <label class="font-bold text-sm">Phone Number</label>
+    <input id="airtime-phone" type="tel" placeholder="e.g 09127678374" class="w-full border p-3 rounded-xl mt-1 mb-4">
+
+    <button id="buyAirtimeBtn" class="w-full bg-green-500 text-white py-4 rounded-xl font-bold text-lg">Pay for Airtime 💳</button>
   </div>
-  <p class="text-center text-xs text-slate-400 p-4">© 2026 Iwa Data Hub</p>
+
+  <div class="p-4 text-center text-xs text-gray-500">
+    <p>After payment, WhatsApp will open automatically.<br>Send the message to complete your order.</p>
+    <p class="mt-2 font-bold text-blue-600">IWA DATA HUB - Greatlife Communication</p>
+  </div>
 </div>
+
 <script>
+const plans = {
+  "MTN": [
+    {name:"500MB - 30 Days - ₦330", price:330},
+    {name:"1GB - 30 Days - ₦620", price:620},
+    {name:"2GB - 30 Days - ₦1240", price:1240},
+    {name:"3GB - 30 Days - ₦1860", price:1860},
+    {name:"5GB - 30 Days - ₦3100", price:3100},
+    {name:"10GB - 30 Days - ₦6200", price:6200}
+  ],
+  "Airtel": [
+    {name:"500MB - 30 Days - ₦350", price:350},
+    {name:"1GB - 30 Days - ₦650", price:650},
+    {name:"2GB - 30 Days - ₦1300", price:1300},
+    {name:"5GB - 30 Days - ₦3200", price:3200}
+  ],
+  "Glo": [
+    {name:"1GB - 30 Days - ₦600", price:600},
+    {name:"2.5GB - 30 Days - ₦1500", price:1500},
+    {name:"5GB - 30 Days - ₦3000", price:3000}
+  ],
+  "9mobile": [
+    {name:"1GB - 30 Days - ₦700", price:700},
+    {name:"2GB - 30 Days - ₦1400", price:1400}
+  ]
+};
+
+const networkSelect = document.getElementById('network');
+const planSelect = document.getElementById('plan');
+const phoneInput = document.getElementById('phone');
+const amountEl = document.getElementById('amount');
+
+function updatePlans(){
+  const net = networkSelect.value;
+  planSelect.innerHTML = "";
+  plans[net].forEach(p=>{
+    const opt = document.createElement('option');
+    opt.value = p.name;
+    opt.textContent = p.name;
+    opt.dataset.price = p.price;
+    planSelect.appendChild(opt);
+  });
+  updateAmount();
+}
+function updateAmount(){
+  const opt = planSelect.options[planSelect.selectedIndex];
+  if(opt) amountEl.textContent = "₦" + opt.dataset.price;
+}
 function showTab(tab){
   document.getElementById('tab-data').classList.toggle('hidden', tab!=='data');
   document.getElementById('tab-airtime').classList.toggle('hidden', tab!=='airtime');
-  document.getElementById('btn-data').className = tab==='data' ? 'flex-1 py-3 rounded-xl font-bold bg-blue-700 text-white' : 'flex-1 py-3 rounded-xl font-bold bg-slate-100';
-  document.getElementById('btn-airtime').className = tab==='airtime' ? 'flex-1 py-3 rounded-xl font-bold bg-green-600 text-white' : 'flex-1 py-3 rounded-xl font-bold bg-slate-100';
+  document.getElementById('btn-data').className = tab==='data' ? 'flex-1 py-2 rounded-full bg-blue-600 text-white font-bold' : 'flex-1 py-2 rounded-full bg-gray-200 font-bold';
+  document.getElementById('btn-airtime').className = tab==='airtime' ? 'flex-1 py-2 rounded-full bg-blue-600 text-white font-bold' : 'flex-1 py-2 rounded-full bg-gray-200 font-bold';
 }
-function buyData(){
-  const n=document.getElementById('dataNetwork').value;
-  const p=document.getElementById('dataPlan').value;
-  const ph=document.getElementById('dataPhone').value;
-  if(!ph){alert('Please enter phone number');return;}
-  const msg=`Hello Iwa Data Hub! I want to buy DATA\nNetwork: ${n}\nPlan: ${p}\nPhone: ${ph}`;
-  window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank');
-}
-function buyAirtime(){
-  const n=document.getElementById('airNetwork').value;
-  const a=document.getElementById('airAmount').value;
-  const ph=document.getElementById('airPhone').value;
-  if(!a||!ph){alert('Please enter amount and phone');return;}
-  const msg=`Hello Iwa Data Hub! I want to buy AIRTIME\nNetwork: ${n}\nAmount: ₦${a}\nPhone: ${ph}`;
-  window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank');
-}
+updatePlans();
+
+// DATA PAYMENT
+document.getElementById('buyBtn').addEventListener('click', () => {
+  const network = networkSelect.value;
+  const plan = planSelect.value;
+  const phone = phoneInput.value.trim();
+  const amount = parseInt(planSelect.options[planSelect.selectedIndex].dataset.price);
+  if(!phone || phone.length < 10){ alert('Please enter a valid phone number'); return; }
+  const email = prompt('Enter your email for receipt:');
+  if(!email) return;
+  const handler = PaystackPop.setup({
+    key: 'pk_live_6efb634e32998f5a15911c5d6a0345e85cd28b93',
+    email: email,
+    amount: amount * 100,
+    currency: 'NGN',
+    ref: 'IWA-' + Math.floor(Math.random()*1000000000),
+    metadata: { custom_fields: [
+      {display_name: "Network", variable_name: "network", value: network},
+      {display_name: "Plan", variable_name: "plan", value: plan},
+      {display_name: "Phone", variable_name: "phone", value: phone}
+    ]},
+    callback: function(response){
+      const msg = `HELLO IWA DATA HUB%0A%0AI JUST PAID! ✅%0A%0ANetwork: ${network}%0APlan: ${plan}%0AAmount: ₦${amount}%0APhone: ${phone}%0AReference: ${response.reference}%0A%0APlease deliver my data.`;
+      window.open(`https://wa.me/2349127678374?text=${msg}`, '_blank');
+      alert('Payment successful! Click Send on WhatsApp to complete your order.');
+    },
+    onClose: function(){ alert('Payment cancelled'); }
+  });
+  handler.openIframe();
+});
+
+// AIRTIME PAYMENT
+document.getElementById('buyAirtimeBtn').addEventListener('click', () => {
+  const network = document.getElementById('airtime-network').value;
+  const amount = parseInt(document.getElementById('airtime-amount').value);
+  const phone = document.getElementById('airtime-phone').value.trim();
+  if(!phone || phone.length < 10){ alert('Please enter a valid phone number'); return; }
+  if(!amount || amount < 50){ alert('Enter airtime amount (min ₦50)'); return; }
+  const email = prompt('Enter your email for receipt:');
+  if(!email) return;
+  const handler = PaystackPop.setup({
+    key: 'pk_live_6efb634e32998f5a15911c5d6a0345e85cd28b93',
+    email: email,
+    amount: amount * 100,
+    currency: 'NGN',
+    ref: 'IWA-AIR-' + Math.floor(Math.random()*1000000000),
+    callback: function(response){
+      const msg = `HELLO IWA DATA HUB%0A%0AI JUST PAID FOR AIRTIME! ✅%0A%0ANetwork: ${network}%0AAmount: ₦${amount}%0APhone: ${phone}%0AReference: ${response.reference}%0A%0APlease send my airtime.`;
+      window.open(`https://wa.me/2349127678374?text=${msg}`, '_blank');
+      alert('Payment successful! Click Send on WhatsApp.');
+    },
+    onClose: function(){ alert('Payment cancelled'); }
+  });
+  handler.openIframe();
+});
 </script>
 </body>
 </html>
