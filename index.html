@@ -105,5 +105,19 @@ function buyCable(){ let p=document.getElementById('cableProvider').value; let p
 function buyElectric(){ let d=document.getElementById('elecDisco').value; let t=document.getElementById('elecType').value; let m=document.getElementById('elecMeter').value; let a=document.getElementById('elecAmount').value; if(!m||!a){alert('Fill meter and amount');return;} let msg=`Hello Iwa Data Hub, I want ELECTRICITY\nDisco: ${d} (${t})\nMeter: ${m}\nAmount: ₦${a}`; window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank'); }
 updatePlans(); updateCable();
 </script>
+<form id="buyForm">
+<input id="phone" placeholder="Phone number">
+<select id="plan"><option>MTN 1GB</option><option>MTN 2GB</option><option>Airtel 1GB</option></select>
+<button>Buy Data</button>
+</form>
+<script>
+document.getElementById("buyForm").addEventListener("submit", async (e)=>{
+e.preventDefault();
+const phone=document.getElementById("phone").value;
+const plan=document.getElementById("plan").value;
+const r=await fetch("https://iwa-data-hub-backend.onrender.com/api/buy-data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({network:"MTN",phone,plan})});
+const d=await r.json(); alert(d.message);
+});
+</script>
 </body>
 </html>
