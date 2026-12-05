@@ -102,22 +102,5 @@ function showTab(t){ ['data','airtime','cable','electric'].forEach(x=>{ document
 function buyData(){ let n=document.getElementById('dataNetwork').value; let p=document.getElementById('dataPlan').value; let ph=document.getElementById('dataPhone').value; if(!ph){alert('Please enter phone number');return;} let msg=`Hello Iwa Data Hub, I want to buy DATA\nNetwork: ${n}\nPlan: ${p}\nPhone: ${ph}`; window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank'); }
 function buyAirtime(){ let n=document.getElementById('airNetwork').value; let a=document.getElementById('airAmount').value; let ph=document.getElementById('airPhone').value; if(!a||!ph){alert('Fill amount and phone');return;} let msg=`Hello Iwa Data Hub, I want to buy AIRTIME\nNetwork: ${n}\nAmount: ₦${a}\nPhone: ${ph}`; window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank'); }
 function buyCable(){ let p=document.getElementById('cableProvider').value; let pl=document.getElementById('cablePlan').value; let i=document.getElementById('cableIUC').value; if(!i){alert('Enter IUC number');return;} let msg=`Hello Iwa Data Hub, I want CABLE TV\nProvider: ${p}\nPlan: ${pl}\nIUC: ${i}`; window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank'); }
-function buyElectric(){ let d=document.getElementById('elecDisco').value; let t=document.getElementById('elecType').value; let m=document.getElementById('elecMeter').value; let a=document.getElementById('elecAmount').value; if(!m||!a){alert('Fill meter and amount');return;} let msg=`Hello Iwa Data Hub, I want ELECTRICITY\nDisco: ${d} (${t})\nMeter: ${m}\nAmount: ₦${a}`; window.open('https://wa.me/2349127678374?text='+encodeURIComponent(msg),'_blank'); }
-updatePlans(); updateCable();
-</script>
-<form id="buyForm">
-<input id="phone" placeholder="Phone number">
-<select id="plan"><option>MTN 1GB</option><option>MTN 2GB</option><option>Airtel 1GB</option></select>
-<button>Buy Data</button>
-</form>
-<script>
-document.getElementById("buyForm").addEventListener("submit", async (e)=>{
-e.preventDefault();
-const phone=document.getElementById("phone").value;
-const plan=document.getElementById("plan").value;
-const r=await fetch("https://iwa-data-hub-backend.onrender.com/api/buy-data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({network:"MTN",phone,plan})});
-const d=await r.json(); alert(d.message);
-});
-</script>
 </body>
 </html>
