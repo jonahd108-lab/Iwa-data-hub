@@ -12,7 +12,9 @@ app.get("/", (req, res) => {
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, message: "Backend working" });
 });
-
+app.post("/api/buy-data",(req,res)=>{
+res.json({ok:true,message:"Order received"});
+});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("Server running on port " + PORT);
